@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Chikkuu 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  background:linear-gradient(180deg,#ffe6f0,#fff);
+  overflow:hidden;
+}
+
+.screen{
+  min-height:100vh;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:30px;
+  animation:fade 1s ease;
+  position:relative;
+}
+
+.screen.active{display:flex;}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+h1,h2{
+  font-family:'Pacifico',cursive;
+  color:#ff4d88;
+  margin-bottom:20px;
+  white-space:pre-line;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 32px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d88;
+  color:#fff;
+  cursor:pointer;
+  font-size:1rem;
+  transition:.3s;
+}
+
+input{
+  padding:10px;
+  border-radius:20px;
+  border:1px solid #ff99bb;
+  outline:none;
+  text-align:center;
+}
+
+img{
+  width:260px;
+  border-radius:20px;
+  margin-bottom:20px;
+  box-shadow:0 15px 40px rgba(255,77,136,.35);
+}
+
+/* FINAL PAGE */
+
+#finalPage{
+  background:black;
+  overflow:hidden;
+}
+
+.pinkBloom{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle at center, #ff99cc 0%, #ff4d88 45%, #000 85%);
+  opacity:0;
+  transition:opacity 5s ease;
+}
+
+.center{
+  position:relative;
+  z-index:2;
+  opacity:0;
+  transform:translateY(40px);
+  transition:2s ease;
+}
+
+#finalImage{
+  width:340px;
+  border-radius:20px;
+  margin-bottom:30px;
+  opacity:0;
+  transform:scale(0.9);
+  transition:3s ease;
+  box-shadow:0 0 70px rgba(255,120,170,0.7);
+}
+
+#yesText{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;
+  color:white;
+  margin-bottom:20px;
+  opacity:0;
+  line-height:1.4;
+}
+
+#countdown{
+  margin-top:15px;
+  font-size:1.2rem;
+  color:#ffd6e8;
+  opacity:0;
+}
+
+.petal{
+  position:absolute;
+  top:-20px;
+  font-size:20px;
+  opacity:0.6;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="perfect.mp3" loop></audio>
+<audio id="heartbeat" src="heartbeat.mp3"></audio>
+<audio id="finalMusic" src="until.mp3" loop></audio>
+
+<!-- LOCK -->
+<section class="screen active" id="lock">
+<h1>🔐 Enter the passcode</h1>
+<p>Hint: The day forever quietly began 🫠</p>
+<input type="password" id="code">
+<button onclick="unlock()">Unlock 💗</button>
+<p id="error" style="margin-top:15px;color:#ff4d88;"></p>
+</section>
+
+<!-- PAGE 1 -->
+<section class="screen">
+<img src="images/pic1.jpg">
+<h2>Keshav school bus🚎 
+The place where everything unknowingly started</h2>
+<button onclick="next()">Next</button>
+</section>
+
+<!-- PAGE 2 -->
+<section class="screen">
+<img src="images/pic2.jpg">
+<h2>You talking with other boys 🥴 
+That argument.. That's when I realised I lovee youuuu..💗🎀</h2>
+<button onclick="next()">Next</button>
+</section>
+
+<!-- PAGE 3 -->
+<section class="screen">
+<img src="images/pic3.jpg">
+<h2>Tucking ur hair behind ur ears..ufff😭💘</h2>
+<button onclick="next()">Next</button>
+</section>
+
+<!-- PAGE 4 -->
+<section class="screen">
+<img src="images/pic4.jpg">
+<h2>Morning classroom moments.. 
+Serious students outside..full time lovers inside🤭</h2>
+<button onclick="next()">Next</button>
+</section>
+
+<!-- PAGE 5 -->
+<section class="screen">
+<img src="images/pic5.jpg">
+<h2>Bus to tution class.. 🚌 
+Endless talks 
+Our deepest bond💞</h2>
+<button onclick="next()">Next</button>
+</section>
+
+<!-- PAGE 6 -->
+<section class="screen">
+<img src="images/pic6.jpg">
+<h2>Carol night 🎄 
+No plan.. 
+Just one urge- to see my gurll.</h2>
+<button onclick="next()">Next</button>
+</section>
+
+<!-- PAGE 7 -->
+<section class="screen">
+<img src="images/pic7.jpg">
+<h2>Feb 28th🫠 
+Between the buses🫣 
+Our first kiss💋</h2>
+<button onclick="next()">Next</button>
+</section>
+
+<!-- PAGE 8 -->
+<section class="screen">
+<img src="images/pic8.jpg">
+<h2>Love love loveee uuu... 
+Chathaalm ittitt pokullaa..💕👉🏼👈🏼 
+You always make me the happiest bbg💗</h2>
+<button onclick="next()">Next</button>
+</section>
+
+<!-- PROPOSAL -->
+<section class="screen" id="proposal">
+<h2>Will u be my shuttu for always in all ways?💌💍</h2>
+<button onclick="showFinal()">Yes 💖</button>
+<button id="noBtn" onmouseover="moveNo()">No 😏</button>
+</section>
+
+<!-- FINAL -->
+<section class="screen" id="finalPage">
+<div class="pinkBloom"></div>
+<div class="center">
+  <img id="finalImage" src="images/main.jpg">
+  <h1 id="yesText">Happy Valentine's Dayy this year next year and always-US 💞</h1>
+  <div id="countdown"></div>
+</div>
+</section>
+
+<script>
+const screens=document.querySelectorAll(".screen");
+let current=1;
+
+/* UNLOCK — STARTS MUSIC (autoplay safe) */
+function unlock(){
+if(document.getElementById("code").value==="160923"){
+
+const song=document.getElementById("music");
+song.volume=0.6;
+song.play().catch(()=>{});
+
+document.getElementById("lock").classList.remove("active");
+screens[1].classList.add("active");
+
+}else{
+document.getElementById("error").innerText="Still wrong 😏";
+}
+}
+
+/* NEXT PAGE */
+function next(){
+screens[current].classList.remove("active");
+current++;
+screens[current].classList.add("active");
+}
+
+/* RUNNING NO BUTTON */
+function moveNo(){
+const btn=document.getElementById("noBtn");
+const parent=document.getElementById("proposal");
+
+const maxX=parent.clientWidth - btn.offsetWidth;
+const maxY=parent.clientHeight - btn.offsetHeight;
+
+btn.style.position="absolute";
+btn.style.left=Math.random()*maxX+"px";
+btn.style.top=Math.random()*maxY+"px";
+}
+
+/* FINAL PAGE */
+function showFinal(){
+screens.forEach(s=>s.classList.remove("active"));
+document.getElementById("finalPage").classList.add("active");
+
+document.getElementById("music").pause();
+
+const heartbeat=document.getElementById("heartbeat");
+heartbeat.volume=0.2;
+heartbeat.play();
+
+setTimeout(()=>{
+heartbeat.pause();
+const song=document.getElementById("finalMusic");
+song.volume=0;
+song.play();
+let fade=setInterval(()=>{
+if(song.volume<0.6){song.volume+=0.02;}
+else{clearInterval(fade);}
+},200);
+},4000);
+
+setTimeout(()=>{
+document.querySelector(".pinkBloom").style.opacity="1";
+document.querySelector(".center").style.opacity="1";
+document.querySelector(".center").style.transform="translateY(0)";
+document.getElementById("finalImage").style.opacity="1";
+document.getElementById("finalImage").style.transform="scale(1)";
+document.getElementById("yesText").style.opacity="1";
+document.getElementById("countdown").style.opacity="1";
+startCounter();
+},6000);
+}
+
+/* COUNTDOWN */
+function startCounter(){
+const startDate=new Date("September 16, 2023 00:00:00").getTime();
+setInterval(()=>{
+const now=new Date().getTime();
+const diff=now-startDate;
+
+const days=Math.floor(diff/(1000*60*60*24));
+const hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+const mins=Math.floor((diff%(1000*60*60))/(1000*60));
+const secs=Math.floor((diff%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML=
+`Together for ${days} days ${hours} hrs ${mins} mins ${secs} secs 💗`;
+},1000);
+}
+</script>
+
+</body>
+</html>
+
+ 
